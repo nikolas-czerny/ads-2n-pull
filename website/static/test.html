@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="page">
+  <h1>Ads — Competitor pull</h1>
+  <p class="sub">Pull competitor ad data from the Meta, LinkedIn, Google Ad Library API and export to Excel / CSV / JSON.</p>
+
+  <div class="card">
+    <div class="option" id="meta">
+      <span>Meta</span>
+    </div>
+    <div class="option" id="google">
+      <span>Google</span>
+    </div>
+    <div class="option" id="linkedin">
+      <span>LinkedIn</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">API token</div>
+    <div class="token-row">
+      <input type="password" id="token-inp" placeholder="Paste your temporary Meta access token here" />
+      <button class="btn-show" onclick="toggleToken(this)">Show</button>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><span>Go to <strong>developers.facebook.com</strong> → your app → Tools → Graph API Explorer</span></div>
+      <div class="step"><div class="sn">2</div><span>Select your app, add permission <strong>ads_read</strong>, click Generate Access Token</span></div>
+      <div class="step"><div class="sn">3</div><span>Paste the token above — it's only used for this session and never stored anywhere</span></div>
+    </div>
+    <div class="info">Temporary tokens expire after ~1 hour. For quarterly pulls this is fine — just generate a fresh one each time.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Competitors</div>
+    <label>Paste competitor page names, comma-separated</label>
+    <textarea id="comp-inp" rows="3" placeholder="ABB, ASSA ABLOY, Hikvision, Dahua Technology, Gira"></textarea>
+    <div class="hint">Use exact page names as shown in the Meta Ad Library at facebook.com/ads/library</div>
+    <div class="preview" id="comp-preview"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Countries</div>
+    <div class="rbtns">
+      <button class="rbtn" onclick="addRegion('EU')">+ EU core</button>
+      <button class="rbtn" onclick="addRegion('DACH')">+ DACH</button>
+      <button class="rbtn" onclick="addRegion('Nordics')">+ Nordics</button>
+      <button class="rbtn" onclick="addRegion('US_UK')">+ US & UK</button>
+      <button class="rbtn" onclick="addRegion('CEE')">+ CEE</button>
+      <button class="rbtn" onclick="clearCountries()">Clear</button>
+    </div>
+    <label>Or type ISO country codes, comma-separated</label>
+    <textarea id="country-inp" rows="2" placeholder="CZ, SK, DE, AT, CH, FR, IT, ES, PT, GB, US"></textarea>
+    <div class="hint">2-letter ISO codes only — e.g. CZ, DE, US, GB, FR</div>
+    <div class="preview" id="country-preview"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Date range &amp; options</div>
+    <div class="row">
+      <div class="col">
+        <label>Delivery start (from)</label>
+        <input type="date" id="date-from" />
+      </div>
+      <div class="col">
+        <label>Delivery end (to)</label>
+        <input type="date" id="date-to" />
+      </div>
+      <div class="col">
+        <label>Ad status</label>
+        <select id="ad-status">
+          <option value="ACTIVE">Active only</option>
+          <option value="INACTIVE">Inactive only</option>
+          <option value="ALL">All (active + inactive)</option>
+        </select>
+      </div>
+      <div class="col">
+        <label>Output format</label>
+        <select id="out-fmt">
+          <option value="excel">Excel (.xlsx)</option>
+          <option value="csv">CSV</option>
+          <option value="json">JSON</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;margin-bottom:0.875rem">
+      <div class="card-title" style="margin-bottom:0">Data fields to pull</div>
+      <span class="sel-count" id="sel-count"></span>
+    </div>
+    <table class="fields-table">
+      <thead>
+        <tr>
+          <th style="width:34px"><input type="checkbox" id="chk-all" onchange="toggleAll(this)" /></th>
+          <th>Field</th>
+          <th>API key</th>
+          <th>Description</th>
+          <th style="width:64px">Type</th>
+        </tr>
+      </thead>
+      <tbody id="fields-body"></tbody>
+    </table>
+  </div>
+
+  <div id="val-msg" class="val-msg"></div>
+
+  <button class="btn-run" id="btn-run" onclick="startPull()">Run data pull</button>
+
+  <div class="log-box" id="log-box"></div>
+  <button class="btn-dl" id="btn-dl" onclick="downloadFile()">Download file</button>
+</div>
+</body>
+</html>

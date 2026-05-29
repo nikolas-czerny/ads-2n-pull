@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ads Library Pull Tool</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">Ads Library Intelligence</div>
+        <h1 id="hero-title">Pull Meta ads without touching raw APIs.</h1>
+        <p id="hero-copy">
+          Select one platform, enter platform-specific parameters, then pull export-ready data for Sheets / Looker Studio.
+        </p>
+      </div>
+
+      <aside class="hero-side">
+        <div class="stat">
+          <strong id="hero-platform-count">1</strong>
+          <span>active platform</span>
+        </div>
+        <div class="stat">
+          <strong id="hero-competitor-count">0</strong>
+          <span id="hero-competitor-label">items in current pull</span>
+        </div>
+        <div class="stat">
+          <strong id="hero-country-count">0</strong>
+          <span>countries in current pull</span>
+        </div>
+      </aside>
+    </section>
+
+    <form id="pull-form">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Platform</div>
+            <div class="card-subtitle">Choose one platform. The form labels and fields change for Meta, Google or LinkedIn.</div>
+          </div>
+          <span class="badge" id="platform-badge">Meta selected</span>
+        </div>
+
+        <div class="platforms">
+          <label class="platform-card selected" data-platform="meta">
+            <input type="checkbox" id="platform-meta" checked />
+            <div class="platform-top">
+              <div class="platform-name"><span class="dot meta"></span>Meta</div>
+              <span class="badge">Ready</span>
+            </div>
+            <div class="card-subtitle">Endpoint: <strong>/meta/get_data</strong></div>
+            <div class="token-wrap">
+              <span>Temporary Meta token</span>
+              <input type="password" id="meta-key" autocomplete="off" placeholder="EAAB..." />
+            </div>
+          </label>
+
+          <label class="platform-card" data-platform="google">
+            <input type="checkbox" id="platform-google" />
+            <div class="platform-top">
+              <div class="platform-name"><span class="dot google"></span>Google</div>
+              <span class="badge">Backend auth</span>
+            </div>
+            <div class="card-subtitle">Endpoint: <strong>/google-pull/pull</strong></div>
+            <div class="token-wrap">
+              <span>Google token</span>
+              <input type="text" disabled value="Not needed on frontend" />
+            </div>
+          </label>
+
+          <label class="platform-card" data-platform="linkedin">
+            <input type="checkbox" id="platform-linkedin" />
+            <div class="platform-top">
+              <div class="platform-name"><span class="dot linkedin"></span>LinkedIn</div>
+              <span class="badge warning">Ready</span>
+            </div>
+            <div class="card-subtitle">Endpoint: <strong>/linkedin/get_data</strong></div>
+            <div class="token-wrap">
+              <span>Temporary LinkedIn access token</span>
+              <input
+                type="password"
+                id="linkedin-key"
+                autocomplete="off"
+                placeholder="Paste LinkedIn access token"
+              />
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="competitor-card-title">Meta advertisers</div>
+              <div class="card-subtitle" id="competitor-card-subtitle">Comma-separated Meta page / advertiser names.</div>
+            </div>
+          </div>
+
+          <label for="comp-inp" id="competitor-label">Meta page names / advertiser search terms</label>
+          <textarea id="comp-inp" rows="4" placeholder="Aiphone, Akuvox, Hikvision, Dahua, Salto Systems">Hikvision, Dahua, Paxton</textarea>
+          <div class="hint" id="competitor-hint">Use page / advertiser names as your Meta endpoint expects them.</div>
+          <div class="preview" id="comp-preview"></div>
+
+          <div class="saved-list-row">
+            <input type="text" id="comp-list-name" placeholder="List name, e.g. Meta security competitors" />
+
+            <button type="button" id="save-comp-list" class="rbtn">
+              Save Meta list
+            </button>
+
+            <select id="comp-saved-list">
+              <option value="">Choose saved Meta list</option>
+            </select>
+
+            <button type="button" id="use-comp-list" class="rbtn">
+              Use saved Meta list
+            </button>
+
+            <button type="button" id="delete-comp-list" class="rbtn danger">
+              Delete
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="country-card-title">Meta countries</div>
+              <div class="card-subtitle" id="country-card-subtitle">Use 2-letter ISO country codes.</div>
+            </div>
+          </div>
+
+          <div class="rbtns">
+            <button type="button" class="rbtn" data-region="EU">+ EU core</button>
+            <button type="button" class="rbtn" data-region="DACH">+ DACH</button>
+            <button type="button" class="rbtn" data-region="Nordics">+ Nordics</button>
+            <button type="button" class="rbtn" data-region="US_UK">+ US & UK</button>
+            <button type="button" class="rbtn" data-region="CEE">+ CEE</button>
+            <button type="button" class="rbtn" id="clear-countries">Clear</button>
+          </div>
+
+          <label for="country-inp" id="country-label">Ad reached countries</label>
+          <textarea id="country-inp" rows="4" placeholder="ES, PT, CZ, SK, IT, GB, BE, NL, DE, FR">ES, DE, PL, BE, NL</textarea>
+          <div class="hint" id="country-hint">Meta uses ad_reached_countries.</div>
+          <div class="preview" id="country-preview"></div>
+
+          <div class="saved-list-row">
+            <input type="text" id="country-list-name" placeholder="List name, e.g. Meta EU core" />
+
+            <button type="button" id="save-country-list" class="rbtn">
+              Save Meta countries
+            </button>
+
+            <select id="country-saved-list">
+              <option value="">Choose saved Meta countries</option>
+            </select>
+
+            <button type="button" id="use-country-list" class="rbtn">
+              Use saved Meta countries
+            </button>
+
+            <button type="button" id="delete-country-list" class="rbtn danger">
+              Delete
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Date range & options</div>
+            <div class="card-subtitle" id="date-options-subtitle">The date filter includes ads overlapping this range.</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="date-from" id="date-from-label">Delivery start</label>
+            <input type="date" id="date-from" />
+          </div>
+          <div>
+            <label for="date-to" id="date-to-label">Delivery end</label>
+            <input type="date" id="date-to" />
+          </div>
+          <div>
+            <label for="ad-status" id="status-label">Ad active status</label>
+            <select id="ad-status"></select>
+          </div>
+          <div>
+            <label for="out-fmt">Output format</label>
+            <select id="out-fmt">
+              <option value="json" selected>JSON preview</option>
+              <option value="csv">CSV download</option>
+              <option value="excel">Excel download</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title" id="fields-title">Meta fields to pull</div>
+            <div class="card-subtitle" id="fields-subtitle">These are sent to the backend as selected Meta field groups.</div>
+          </div>
+          <span class="badge" id="sel-count">0 selected</span>
+        </div>
+
+        <div class="fields-grid" id="fields-body"></div>
+      </section>
+
+      <section class="actions">
+        <div class="status" id="status-text">
+          <strong>Ready.</strong> Choose a platform, fill its parameters and run the pull.
+        </div>
+        <div>
+          <button type="button" class="secondary" id="preview-payload">Preview payload</button>
+          <button type="submit" class="primary" id="submit-btn">Pull Meta data</button>
+        </div>
+      </section>
+    </form>
+
+    <section class="card results hidden" id="results-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Results</div>
+          <div class="card-subtitle">Response from the selected endpoint.</div>
+        </div>
+        <button type="button" class="secondary" id="clear-results">Clear results</button>
+      </div>
+      <div class="results-list" id="results"></div>
+    </section>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
